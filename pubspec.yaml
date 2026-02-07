@@ -1,0 +1,63 @@
+name: workspace
+publish_to: none
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+  flutter: ">=3.38.9"
+
+workspace:
+  - benchmarks
+  - examples/first_app
+  - examples/counter
+  - examples/marvel
+  - examples/pub
+  - examples/random_number
+  - examples/stackoverflow
+  - examples/todos
+  - packages/flutter_riverpod/example
+  - packages/flutter_riverpod
+  - packages/hooks_riverpod/example
+  - packages/hooks_riverpod
+  #- packages/lint_visitor_generator
+  - packages/internal_lint
+  - packages/riverpod/example
+  - packages/riverpod
+  #- packages/riverpod_analyzer_utils
+  #- packages/riverpod_analyzer_utils_tests
+  - packages/riverpod_annotation
+  - packages/riverpod_lint_flutter_test
+  - packages/riverpod_generator/integration/build_yaml
+  - packages/riverpod_generator
+ # - packages/riverpod_lint
+  # Custom_lint doesn't handle plugins from workspaces yet
+  # - packages/riverpod_lint_flutter_test
+  - packages/riverpod_sqflite/example
+  - packages/riverpod_sqflite
+  - tools/generate_providers
+  - website
+# --- 全局依赖基准（所有子包将继承这些版本） ---
+dependencies:
+  riverpod: ^3.2.1
+  hooks_riverpod: ^3.2.1
+  flutter_hooks: ^0.21.2
+  riverpod_annotation: ^4.0.1
+  dio: ^5.9.0
+  freezed_annotation: ^3.0.0
+
+  # --- 关键：依赖冲突终结者 ---
+dependency_overrides:
+  # 1. 强行打破 Flutter SDK 对 test_api: 0.7.7 的锁定，允许 test 包升级
+  test_api: 0.7.9
+  
+  # 2. 强行对齐 analyzer。由于 lint_visitor_generator 要求 ^9.0.0，
+  # 我们强行指定该版本以满足它的胃口，同时让其他包也被迫适配。
+  analyzer: 6.4.1 
+  # 3. 修复 source_gen_test 与 dart_style 的连锁冲突
+  dart_style: ^2.3.6
+  
+  # 4. 统一底层元数据包
+  meta: ^1.15.0
+  
+  # 5. 确保 freezed 及其生成器版本统一
+  freezed: ^3.2.0
+  json_serializable: ^6.9.0

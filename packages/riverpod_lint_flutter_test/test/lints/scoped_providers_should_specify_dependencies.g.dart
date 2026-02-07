@@ -1,0 +1,143 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'scoped_providers_should_specify_dependencies.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(UnimplementedScoped)
+final unimplementedScopedProvider = UnimplementedScopedProvider._();
+
+final class UnimplementedScopedProvider
+    extends $NotifierProvider<UnimplementedScoped, int> {
+  UnimplementedScopedProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'unimplementedScopedProvider',
+        isAutoDispose: true,
+        dependencies: <ProviderOrFamily>[],
+        $allTransitiveDependencies: <ProviderOrFamily>[],
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$unimplementedScopedHash();
+
+  @$internal
+  @override
+  UnimplementedScoped create() => UnimplementedScoped();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
+    );
+  }
+}
+
+String _$unimplementedScopedHash() =>
+    r'0511a23bd69f21f42fa4f20a9078f6a200a073cb';
+
+abstract class _$UnimplementedScoped extends $Notifier<int> {
+  int build() => throw MissingScopeException(ref);
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<int, int>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<int, int>,
+              int,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(scoped)
+final scopedProvider = ScopedProvider._();
+
+final class ScopedProvider extends $FunctionalProvider<int, int, int>
+    with $Provider<int> {
+  ScopedProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'scopedProvider',
+        isAutoDispose: true,
+        dependencies: <ProviderOrFamily>[],
+        $allTransitiveDependencies: <ProviderOrFamily>[],
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$scopedHash();
+
+  @$internal
+  @override
+  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  int create(Ref ref) {
+    return scoped(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
+    );
+  }
+}
+
+String _$scopedHash() => r'5a271e9b23e18517694454448b922a6c9d03781e';
+
+@ProviderFor(root)
+final rootProvider = RootProvider._();
+
+final class RootProvider extends $FunctionalProvider<int, int, int>
+    with $Provider<int> {
+  RootProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'rootProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$rootHash();
+
+  @$internal
+  @override
+  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  int create(Ref ref) {
+    return root(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
+    );
+  }
+}
+
+String _$rootHash() => r'dda8bbb46cb4d7c658597669e3be92e2447dcfb0';

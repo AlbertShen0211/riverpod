@@ -1,0 +1,229 @@
+---
+title: С ^0.14.0 на ^1.0.0
+---
+
+После длительного ожидания наконец вышла первая стабильная версия 👏
+
+Чтобы просмотреть полный список изменений, обратитесь к [Changelog](https://pub.dev/packages/flutter_riverpod/changelog#100).
+В этой статье мы рассмотрим миграцию Riverpod приложения с версии 0.14.x на 1.0.0.
+
+## Использование инструмента миграции для автоматического обновления синтаксиса в вашем проекте
+
+Перед началом разбора изменений, стоит отметить, что Riverpod имеет
+инструмент командной строки для автоматической миграции ваших проектов.
+
+### Установка инструмента командной строки
+
+Для установки инструмента миграции выполните:
+
+```sh
+dart pub global activate riverpod_cli
+```
+
+Теперь вы можете выполнить:
+
+```sh
+riverpod --help
+```
+
+### Использование
+
+Когда инструмент установлен, мы можем начать использовать его.
+
+- Для начала, откройте в терминале проект, который необходимо мигрировать.
+- **Не** обновляйте Riverpod.
+  Инструмент миграции сам обновит версию Riverpod.
+
+  :::danger
+  Важно не обновлять Riverpod.
+  Утилита не выполнит работу верно, если вы уже установили версию 1.0.0.
+  Также убедитесь, что вы правильно используете старую версию, перед тем, как
+  запустить утилиту.
+  :::
+
+- Убедитесь, что проект не содержит ошибок.
+- Выполните:
+  ```sh
+  riverpod migrate
+  ```
+
+Данный инструмент проанализирует ваш проект и предложит изменения.
+Например вы можете увидеть:
+
+```diff
+-Widget build(BuildContext context, ScopedReader watch) {
++Widget build(BuildContext context, Widget ref) {
+-  MyModel state = watch(provider);
++  MyModel state = ref.watch(provider);
+}
+
+Accept change (y = yes, n = no [default], A = yes to all, q = quit)?
+```
+
+Чтобы применить изменение, просто нажмите <kbd>y</kbd>.
+Чтобы отклонить изменение, нажмите <kbd>n</kbd>.
+
+## Изменения
+
+Теперь, когда мы знаем как использовать CLI для автоматической миграции проекта,
+можно детально рассмотреть важные изменения.
+
+### Единый синтаксис
+
+Версия 1.0.0 Riverpod сфокусирована на едином синтаксисе использования провайдеров.
+Ранее Riverpod имел похожий, но все же разный синтаксис чтения провайдеров
+(`ref.watch(provider)`, `useProvider(provider)`, `watch(provider)`).
+С выходом 1.0.0 версии остался только один синтаксис: `ref.watch(provider)`.
+Другие были исключены.
+
+Такие как:
+
+- `useProvider` убран в пользу `HookConsumerWidget`.
+
+  Раньше:
+
+  ```dart
+  class Example extends HookWidget {
+    @override
+    Widget build(BuildContext context) {
+      useState(...);
+      int count = useProvider(counterProvider);
+      ...
+    }
+  }
+  ```
+
+  Теперь:
+
+  ```dart
+  class Example extends HookConsumerWidget {
+    @override
+    Widget build(BuildContext context, WidgetRef ref) {
+      useState(...);
+      int count = ref.watch(counterProvider);
+      ...
+    }
+  }
+  ```
+
+- Изменились сигнатуры метода `build` виджета `ConsumerWidget` и метода `builder` виджета `Consumer`.
+ 
+  Раньше:
+
+  ```dart
+  class Example extends ConsumerWidget {
+    @override
+    Widget build(BuildContext context, ScopedReader watch) {
+      int count = watch(counterProvider);
+      ...
+    }
+  }
+
+  Consumer(
+    builder: (context, watch, child) {
+      int count = watch(counterProvider);
+      ...
+    }
+  )
+  ```
+
+  Теперь:
+
+  ```dart
+  class Example extends ConsumerWidget {
+    @override
+    Widget build(BuildContext context, WidgetRef ref) {
+      int count = ref.watch(counterProvider);
+      ...
+    }
+  }
+
+  Consumer(
+    builder: (context, ref, child) {
+      int count = ref.watch(counterProvider);
+      ...
+    }
+  )
+  ```
+
+- `context.read` убран в пользу `ref.read`.
+
+  Раньше:
+
+  ```dart
+  class Example extends StatelessWidget {
+    @override
+    Widget build(BuildContext context) {
+      SomeButton(
+        onPressed: () => context.read(provider.notifier).doSomething(),
+      );
+    }
+  }
+  ```
+
+  Теперь:
+
+  ```dart
+  class Example extends ConsumerWidget {
+    @override
+    Widget build(BuildContext context, WidgetRef ref) {
+      SomeButton(
+        onPressed: () => ref.read(provider.notifier).doSomething(),
+      );
+    }
+  }
+  ```
+
+### Обновление StateProvider
+
+[StateProvider] был обновлен, чтобы соответствовать [StateNotifierProvider].
+
+Раньше использование `ref.watch(StateProvider)` возвращало экземпляр `StateController`.
+Теперь возвращается состояние `StateController`.
+
+Есть несколько вариантов миграции.
+Если ваш код получал состояние и не изменял его, вы можете осуществить такую замену:
+
+```dart
+final provider = StateProvider<int>(...);
+
+Consumer(
+  builder: (context, ref, child) {
+    StateController<int> count = ref.watch(provider);
+
+    return Text('${count.state}');
+  }
+)
+```
+
+на:
+
+```dart
+final provider = StateProvider<int>(...);
+
+Consumer(
+  builder: (context, ref, child) {
+    int count = ref.watch(provider);
+
+    return Text('${count}');
+  }
+)
+```
+
+Либо вы можете использовать новый синтаксис `StateProvider.state`, чтобы оставить прежнее поведение.
+
+```dart
+final provider = StateProvider<int>(...);
+
+Consumer(
+  builder: (context, ref, child) {
+    StateController<int> count = ref.watch(provider.state);
+
+    return Text('${count.state}');
+  }
+)
+```
+
+[statenotifierprovider]: https://pub.dev/documentation/hooks_riverpod/latest/legacy/StateNotifierProvider-class.html
+[stateprovider]: https://pub.dev/documentation/hooks_riverpod/latest/legacy/StateProvider-class.html
+[statenotifier]: https://pub.dev/documentation/state_notifier/latest/state_notifier/StateNotifier-class.html

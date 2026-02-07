@@ -1,0 +1,29 @@
+name: riverpod_analyzer_utils_tests
+description: A sample command-line application.
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+
+resolution: workspace
+
+dependencies:
+  analyzer: ^9.0.0
+  collection: ^1.16.0
+  freezed_annotation: ^3.0.0
+  meta: ^1.15.0
+  package_config: ^2.2.0
+  path: ^1.8.0
+  source_span: ^1.8.0
+
+dev_dependencies:
+  analyzer_buffer: ^0.3.0
+  build: ">=3.0.0 <5.0.0"
+  build_runner: ^2.3.2
+  build_test: ^3.2.1
+  freezed: ^3.2.0
+  lints: ^6.0.0
+  riverpod_analyzer_utils:
+    path: ../riverpod_analyzer_utils
+  riverpod_generator:
+  test: ^1.21.7

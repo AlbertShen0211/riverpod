@@ -1,0 +1,17 @@
+name: benchmarks
+description: A new Flutter project.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+environment:
+  sdk: ^3.7.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  riverpod:
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

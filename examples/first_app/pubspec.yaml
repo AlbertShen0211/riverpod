@@ -1,0 +1,17 @@
+name: first_app
+description: "A new Flutter project."
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+
+environment:
+  sdk: ^3.7.0
+
+resolution: workspace
+
+dependencies:
+  dio: ^5.9.0
+  flutter:
+    sdk: flutter
+  flutter_riverpod: 3.2.1
+
+flutter:
+  uses-material-design: true
